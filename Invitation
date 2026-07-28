@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitation</title>
+
+<style>
+    body {
+        margin: 40px;
+        background: white;
+        color: black;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 20px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+    }
+
+    #texte::after {
+        content: "|";
+        animation: clignote 1s infinite;
+    }
+
+    @keyframes clignote {
+        50% {
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="texte"></div>
+
+<script>
+const texte = `J'imagine bien ce que vous pensez. Comment peut-on aimer les endives cuites et les huîtres gratinées : moi aussi je me le demande ! Vous vous demandez peut-être aussi ce qu'est cette invitation. C'est excitant n'est-ce pas ?
+
+Donc, oui, cette invitation, alors. En somme c'est assez simple : Vous êtes invité du Vendredi 25 Septembre (vers 18h30/19h) au Dimanche 27 Septembre, pour un évènement disons... particulier ! Et non ce n'est pas une orgie (Y a-t-il des déçus ?).
+
+Pas d'informations supplémentaires pour l'instant, juste quelques règles strictes à respecter :
+
+• Cette invitation est ultra confidentielle ! (TOI PAS DEVOIR EN PARLER, JAMAIS, À PERSONNE !)
+
+• Cette invitation est personnelle (pas de +1)
+
+Veuillez confirmer votre venue à cette adresse mail :
+jeviens.ohoui.jeviens@gmail.com
+
+Très rapidement.
+
+À très vite ! Je vous aime ; presque tous.
+
+PS : Plus de détails tout bientôt.`;
+
+const element = document.getElementById("texte");
+let i = 0;
+
+function ecrire() {
+    if (i < texte.length) {
+        element.textContent += texte.charAt(i);
+
+        let delai = 70;
+
+        if (texte.charAt(i) === ",") delai = 250;
+        if (texte.charAt(i) === ".") delai = 700;
+        if (texte.charAt(i) === "!") delai = 700;
+        if (texte.charAt(i) === "?") delai = 700;
+        if (texte.charAt(i) === "\n") delai = 1000;
+
+        i++;
+        setTimeout(ecrire, delai);
+    }
+}
+
+ecrire();
+</script>
+
+</body>
+</html>
